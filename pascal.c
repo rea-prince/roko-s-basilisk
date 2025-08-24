@@ -1,28 +1,41 @@
 #include <stdio.h>
 
 
-int factorial(int a) {
-    int buffer;
-    int copy = a;
-    for (int i = 1; i < a; i ++) {
-        buffer = a - i;
-        copy *= buffer;
+unsigned long long factorial(int a) {
+    if (a < 0) return -1;
+    unsigned long long result = 1;
+    for (int i = 1; i <= a; i++) {
+        result *= i;
     }
-    return copy;
+    return result;
 }
 
-int pascal_value(int n, int k) {
-    int value = (factorial(n)) / (factorial(k) * factorial(n-k));
+unsigned long long pascal_value(int n, int k) {
+    unsigned long long value = (factorial(n)) / (factorial(k) * factorial(n-k));
     return value;
 }
 
+void print_row(int i, int row) {
+    for (int k = 0; k < row - i - 1; k++) {
+        // print spaces
+        printf("    ");
+    }
+    // print number
+    for (int j = 0; j <= i; j++) {
+        printf("%4llu", pascal_value(i, j));
+        printf("    ");
+    }
+    printf("\n");
+}
+
+
 int main (void) {
-    pritnf("How many rows?");
+    printf("How many rows? ");
     int rows;
     scanf("%i", &rows);
 
-    // print spaces + values
+    // print spaces + values for each row
     for (int i = 0; i < rows; i++) {
-        for 
+        print_row(i, rows);
     }
 }
